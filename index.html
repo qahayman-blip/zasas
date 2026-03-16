@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>اختبار القواعد · مادة اللغة الإنجليزية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, 'Open Sans', sans-serif;
+        }
+
+        body {
+            background: #0b1a2a;  /* خلفية كحلية عميقة */
+            color: #e5e5e5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .app-wrapper {
+            max-width: 650px;
+            width: 100%;
+            background: #122231; /* كحلي داكن للأوراق */
+            border-radius: 32px 32px 24px 24px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(200, 140, 60, 0.3);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+            border: 1px solid #3d5a73;
+        }
+
+        /* header : خلفية كحلية مع لمسات ملونة صغيرة */
+        .header {
+            background: #0f2a3b;
+            padding: 16px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 30, 50, 0.8);
+            border-bottom: 3px solid #a84444; /* أحمر خفيف */
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px #02121f;
+            color: #f0f4fa;
+            word-break: break-word;
+        }
+
+        .header h1 i {
+            font-size: 1.5rem;  /* أيقونات أصغر */
+            margin-left: 8px;
+            color: #ff5e5e; /* أحمر */
+        }
+        .header h1 i:nth-of-type(1) { color: #ff5e5e; }   /* أحمر */
+        .header h1 i:nth-of-type(2) { color: #f3b83a; }   /* برتقالي */
+        .header h1 i:nth-of-type(3) { color: #d4af37; }   /* أصفر */
+        .header h1 i:nth-of-type(4) { color: #b380d9; }   /* أرجواني */
+
+        .header p {
+            color: #bdd3e6;
+            font-size: 0.9rem;
+            border-top: 1px dashed #7f5d3f;
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+
+        /* شريط الإعدادات الأنيق */
+        .settings-bar {
+            background: #102b3b;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 8px 4px;
+            padding: 14px 8px;
+            border-bottom: 2px solid #c24f4f;
+            box-shadow: inset 0 -2px 0 #2b4a3a;
+        }
+
+        .settings-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+            color: #e0dbb0;
+            font-size: 0.75rem;
+        }
+
+        .settings-item i {
+            font-size: 1.2rem;  /* أيقونات صغيرة */
+            margin-bottom: 4px;
+            color: #f0a5a5; /* أحمر فاتح */
+            text-shadow: 0 0 4px #c03c3c;
+        }
+        .settings-item:nth-child(1) i { color: #ff8080; } /* أحمر */
+        .settings-item:nth-child(2) i { color: #ffb347; } /* برتقالي */
+        .settings-item:nth-child(3) i { color: #ffe170; } /* أصفر */
+        .settings-item:nth-child(4) i { color: #c47ee2; } /* أرجواني */
+
+        .settings-item select, .settings-item .toggle-switch {
+            background: #1d384a;
+            border: 1px solid #c2774a;
+            color: #fae6c3;
+            border-radius: 40px;
+            padding: 5px 8px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            outline: none;
+            width: 100%;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1d384a;
+            border-radius: 40px;
+            padding: 4px 6px;
+            gap: 4px;
+        }
+
+        .toggle-switch span {
+            font-size: 0.7rem;
+        }
+
+        .toggle-switch input {
+            accent-color: #c95830;
+            width: 32px;
+            height: 16px;
+        }
+
+        /* tabs */
+        .nav-tabs {
+            display: flex;
+            background: #0e2838;
+            border-bottom: 1px solid #a15e39;
+        }
+
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: 600;
+            color: #cfcab0;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            background: #102e40;
+        }
+
+        .nav-tab i {
+            margin-left: 5px;
+            font-size: 1rem;
+        }
+
+        .nav-tab.active {
+            color: #fac858;
+            border-bottom: 3px solid #d95a2b;
+            background: linear-gradient(0deg, #1c3f4f, transparent);
+        }
+
+        /* المحتوى الرئيسي */
+        .content-panel {
+            padding: 18px 14px 22px;
+            background: #0e2230;
+            min-height: 500px;
+        }
+
+        /* صفحة السؤال */
+        .question-page {
+            display: block;
+        }
+
+        .stats-page {
+            display: none;
+        }
+
+        .question-counter {
+            color: #eab671;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #7a5f42;
+            padding-bottom: 6px;
+        }
+
+        .difficulty-badge {
+            background: #2f4355;
+            padding: 4px 10px;
+            border-radius: 30px;
+            color: #ffbe76;
+            font-weight: 500;
+            border: 1px solid #b86e31;
+            font-size: 0.7rem;
+        }
+
+        .question-text {
+            background: #173546;
+            padding: 20px 16px;
+            border-radius: 30px;
+            margin: 12px 0 18px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.5;
+            border: 1px solid #c2884b;
+            box-shadow: 0 5px 0 #1c3a2b;
+            color: #f0e2cb;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 18px 0 16px;
+        }
+
+        .option-btn {
+            background: #1d3e52;
+            border: 2px solid #8b6c54;
+            color: #f0dcbf;
+            padding: 14px 5px;
+            border-radius: 40px;
+            font-size: 0.98rem;
+            font-weight: 500;
+            text-align: center;
+            word-break: break-word;
+            transition: 0.1s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #122d39;
+        }
+
+        .option-btn.selected {
+            background: #b1526b;
+            border-color: #f7c35c;
+            color: #ffffff;
+            box-shadow: 0 0 0 2px #f39c12, 0 4px 0 #6b3535;
+        }
+
+        .option-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #2b4a3a;
+        }
+
+        /* منطقة الإجابة */
+        .answer-box {
+            background: #183f51;
+            border-right: 8px solid #d67a3a;
+            border-radius: 28px;
+            padding: 18px 16px;
+            margin: 18px 0;
+            font-size: 1rem;
+            color: #f0e2cb;
+            box-shadow: 0 0 12px #cf7f3a50;
+            transition: 0.3s;
+        }
+
+        .answer-box.correct-glow {
+            border-right-color: #27ae60;
+            background: #1e4a3a;
+        }
+
+        .answer-box.wrong-glow {
+            border-right-color: #c0392b;
+            background: #4a2e3a;
+        }
+
+        .answer-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: #f3b563;
+            margin-bottom: 8px;
+        }
+
+        .explanation {
+            padding: 6px 0 0 10px;
+            font-size: 0.92rem;
+            border-top: 1px solid #7b6243;
+            margin-top: 10px;
+            color: #dacbb2;
+            line-height: 1.6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 22px;
+        }
+
+        .nav-btn {
+            background: #1f4057;
+            border: none;
+            color: #ffca8c;
+            padding: 13px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border: 1px solid #c87b4a;
+            box-shadow: 0 4px 0 #2b4a3a;
+            cursor: pointer;
+            transition: 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #2b4a3a;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            transform: none;
+            box-shadow: 0 4px 0 #2b4a3a;
+            pointer-events: none;
+        }
+
+        /* صفحة الإحصائيات */
+        .stats-card {
+            background: #173e51;
+            border-radius: 36px;
+            padding: 22px 18px;
+            border: 2px solid #bb753e;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            padding: 12px 5px;
+            border-bottom: 1px solid #786a51;
+        }
+
+        .stat-label i {
+            color: #e68a3d;
+            width: 28px;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #fad276;
+        }
+
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            background: #194a60;
+            padding: 16px;
+            border-radius: 80px;
+            border: 1px solid #c87b4a;
+        }
+
+        .social-link {
+            color: #f5bc6e;
+            font-size: 1.6rem;
+            transition: 0.2s;
+        }
+
+        .social-link:hover {
+            color: #f1c40f;
+            transform: scale(1.1);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #9e8b75;
+        }
+
+        @media (max-width: 480px) {
+            .question-text { font-size: 1.05rem; padding: 16px 10px; }
+            .option-btn { font-size: 0.85rem; padding: 10px 3px; }
+            .options-grid { gap: 6px; }
+            .header h1 { font-size: 1.7rem; }
+        }
+        @media (max-width: 360px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="header">
+        <h1>
+            <i class="fas fa-spell-check"></i>  
+            <i class="fas fa-language"></i>  
+            <i class="fas fa-pencil-alt"></i>  
+            <i class="fas fa-book-open"></i>  English Test
+        </h1>
+        <p>تمارين شاملة · قواعد ومفردات · المستوى الثانوي</p>
+    </div>
+
+    <!-- شريط الإعدادات -->
+    <div class="settings-bar">
+        <div class="settings-item">
+            <i class="fas fa-sort-amount-down"></i>
+            <select id="questionCountSelect">
+                <option value="20">20 سؤال</option>
+                <option value="30">30 سؤال</option>
+                <option value="40" selected>40 سؤال</option>
+            </select>
+        </div>
+        <div class="settings-item">
+            <i class="fas fa-clock"></i>
+            <select id="timeLimitSelect">
+                <option value="0">⌛ غير محدود</option>
+                <option value="15">⏱️ 15 دقيقة</option>
+                <option value="30">⏱️ 30 دقيقة</option>
+                <option value="60" selected>⏱️ 60 د</option>
+            </select>
+        </div>
+        <div class="settings-item">
+            <i class="fas fa-layer-group"></i>
+            <select id="difficultySelect">
+                <option value="mixed" selected>🌓 مختلط</option>
+                <option value="easy">🟢 سهل</option>
+                <option value="medium">🟡 متوسط</option>
+                <option value="hard">🔴 صعب</option>
+            </select>
+        </div>
+        <div class="settings-item">
+            <i class="fas fa-lightbulb"></i>
+            <div class="toggle-switch">
+                <span>فوري</span>
+                <input type="checkbox" id="instantAnswerToggle" checked>
+                <span>⏳</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- التبويبات -->
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam"><i class="fas fa-pen"></i> الاختبار</div>
+        <div class="nav-tab" id="tabStats"><i class="fas fa-chart-pie"></i> الإحصائيات</div>
+        <div class="nav-tab" id="tabSettings"><i class="fas fa-sliders-h"></i> الإعدادات</div>
+    </div>
+
+    <div class="content-panel" id="contentPanel">
+        <!-- صفحة الاختبار -->
+        <div id="examPanel">
+            <div class="question-counter" id="qCounter">
+                <span id="currentQNum">1</span> / <span id="totalQNum">40</span>
+                <span class="difficulty-badge" id="difficultyTag">مختلط</span>
+            </div>
+            <div id="questionContainer"></div>
+        </div>
+
+        <!-- صفحة الإحصائيات (مخفية) -->
+        <div id="statsPanel" style="display: none;">
+            <div class="stats-card">
+                <div class="stat-row"><span><i class="fas fa-check-circle"></i> الإجابات الصحيحة</span><span class="stat-value" id="statCorrect">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-times-circle"></i> الخاطئة</span><span class="stat-value" id="statWrong">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-star"></i> النسبة</span><span class="stat-value" id="statPercent">0%</span></div>
+                <div class="stat-row"><span><i class="fas fa-clock"></i> الوقت المستخدم</span><span class="stat-value" id="statTime">0 د</span></div>
+            </div>
+            <div class="social-links">
+                <a href="#" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank" class="social-link"><i class="fab fa-telegram"></i></a>
+            </div>
+            <div class="footer-note">أسئلة مستلة من IMG_4470 · 2026</div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ---------- الأسئلة المستخرجة من الملف الأول (IMG_4470.pdf) ----------
+    const allQuestions = [
+        // أسئلة الصفحات 1-4 (20 سؤالاً)
+        { text: "1. It's ______ to chew gum.", options: ["a) permitted", "b) forbidden", "c) allowed"], answer: "b) forbidden", difficulty: "easy", explanation: "المضغ غير مسموح في أماكن كثيرة، الإشارة إلى المنع (forbidden)." },
+        { text: "2. We use ______ with the names of people, places and most countries.", options: ["a) a/an", "b) the", "c) no article (0)", "d) some"], answer: "c) no article (0)", difficulty: "easy", explanation: "لا نستخدم أداة مع أسماء العلم ومعظم البلدان." },
+        { text: "3. 'You have to make your bed at a youth hostel.' This sentence expresses:", options: ["a) necessity", "b) prohibition", "c) duty", "d) ability"], answer: "c) duty", difficulty: "medium", explanation: "'have to' تعبر عن واجب (duty) في هذا السياق." },
+        { text: "4. Singapore is very safe compared ______ other countries.", options: ["a) with", "b) to", "c) a + b", "d) from"], answer: "c) a + b", difficulty: "medium", explanation: "كل من compared with و compared to صحيحة." },
+        { text: "5. Good news! Grandma ______ come next weekend.", options: ["a) was able to", "b) will be able to", "c) had to", "d) didn't have to"], answer: "b) will be able to", difficulty: "easy", explanation: "خبر سعيد يعني أنها ستستطيع المجيء (will be able to)." },
+        { text: "6. We ______ pay for the garage; it was for free.", options: ["a) didn't have to", "b) mustn't", "c) won't have to", "d) weren't able to"], answer: "a) didn't have to", difficulty: "medium", explanation: "لم نضطر للدفع لأنه كان مجانياً." },
+        { text: "7. Luckily, I ______ make new friends quickly at university.", options: ["a) could", "b) managed to", "c) must", "d) should"], answer: "b) managed to", difficulty: "medium", explanation: "managed to = تمكنت من (بجهد)." },
+        { text: "8. ______ STATUE OF LIBERTY IS CLOSED FOR MAINTENANCE TODAY.", options: ["a) The", "b) A", "c) No article (Ø)"], answer: "a) The", difficulty: "easy", explanation: "تمثال الحرية اسم معلم مشهور، نستخدم the." },
+        { text: "9. Only local residents are ______ to park in the streets here.", options: ["a) succeeded", "b) managed", "c) permitted", "d) reached"], answer: "c) permitted", difficulty: "easy", explanation: "مسموح فقط للسكان المحليين." },
+        { text: "10. You are ______ to sort your recycling carefully.", options: ["a) succeeded", "b) managed", "c) supposed", "d) reached"], answer: "c) supposed", difficulty: "medium", explanation: "be supposed to = من المفترض أن." },
+        { text: "11. If you lived in a location where space was non-existent, which of your ______ items would you throw away?", options: ["a) compact", "b) excess", "c) confined"], answer: "b) excess", difficulty: "medium", explanation: "excess = زائد عن الحاجة." },
+        { text: "12. Is your room ______ enough to fit in a desk, bed and closet?", options: ["a) cramped", "b) compact", "c) confined"], answer: "b) compact", difficulty: "medium", explanation: "compact = مضغوط لكن منظم." },
+        { text: "13. Have you ever travelled in uncomfortable ______ conditions, with a lot of people on a bus or train?", options: ["a) cramped"], answer: "a) cramped", difficulty: "medium", explanation: "cramped = مكتظ." },
+        { text: "14. Remember to switch off the electricity before you ______ a light bulb.", options: ["a) fix", "b) replace", "c) mend", "d) do up"], answer: "b) replace", difficulty: "easy", explanation: "replace = تستبدل." },
+        { text: "15. Please don't spill blackcurrant juice on anything as it's impossible to ______ the stains.", options: ["a) mend", "b) get rid of", "c) fix", "d) do up"], answer: "b) get rid of", difficulty: "easy", explanation: "get rid of = التخلص من." },
+        { text: "16. You should ______ your dishcloth every week as it gets full of bacteria.", options: ["a) repair", "b) replace", "c) fix", "d) mend"], answer: "b) replace", difficulty: "easy", explanation: "replace = استبدل." },
+        { text: "17. ______ a perfectly good lamp when you could easily mend it?", options: ["a) do up", "b) get rid of", "c) repair", "d) fix"], answer: "c) repair", difficulty: "hard", explanation: "repair = تصلح. (do up تعني تجديد بشكل أكبر)." },
+        { text: "18. We ______ the kettle, so we didn't need to buy a new one.", options: ["a) replace", "b) fix", "c) soak"], answer: "b) fix", difficulty: "medium", explanation: "fix = أصلحنا." },
+        { text: "19. You can ______ simple electric appliances like toasters and kettles.", options: ["a) replace", "b) mend", "c) get rid of", "d) do up"], answer: "b) mend", difficulty: "hard", explanation: "mend = تصليح (للأجهزة البسيطة)." },
+        { text: "20. Before you throw away the kettle, you could try to ______ the element.", options: ["a) soak", "b) do up", "c) mend", "d) get rid of"], answer: "b) do up", difficulty: "hard", explanation: "do up = تصلح أو تجدد." },
+        // أسئلة الصفحات 7-11 (20 سؤالاً)
+        { text: "1. We use ______ with singular countable nouns.", options: ["a) a/an", "b) the", "c) no article (Ø)", "d) some"], answer: "a) a/an", difficulty: "easy", explanation: "a/an مع الأسماء المفردة المعدودة." },
+        { text: "2. We ______ pay for the garage; it was for free.", options: ["a) didn't have to", "b) mustn't", "c) won't have to", "d) weren't able to"], answer: "a) didn't have to", difficulty: "medium", explanation: "نفس السؤال 6 (لم نضطر)." },
+        { text: "3. If I could live anywhere, I would definitely choose ______ Amman.", options: ["a) the", "b) an", "c) no article (Ø)"], answer: "c) no article (Ø)", difficulty: "easy", explanation: "أسماء المدن بدون أداة." },
+        { text: "4. We ______ call the plumber. I can't fix this leaking pipe myself.", options: ["a) mustn't", "b) have to", "c) can't", "d) aren't allowed to"], answer: "b) have to", difficulty: "easy", explanation: "have to = يجب أن." },
+        { text: "5. In Saudi Arabia, the temperatures are high during the day ______ during the night they are very low.", options: ["a) whereas", "b) but", "c) a+b", "d) wherever"], answer: "c) a+b", difficulty: "medium", explanation: "whereas و but كلاهما صحيح." },
+        { text: "6. The city has ______ in reducing the traffic significantly.", options: ["a) managed", "b) obliged", "c) succeeded", "d) able"], answer: "c) succeeded", difficulty: "medium", explanation: "succeeded in = نجح في." },
+        { text: "7. The shop ______ remove the scratches from your smartphone screen free of charge, but you can ask.", options: ["a) isn't obliged to", "b) mustn't", "c) has to", "d) needs to"], answer: "a) isn't obliged to", difficulty: "hard", explanation: "ليس ملزماً بذلك." },
+        { text: "8. You are ______ work unless you have a visa.", options: ["a) not obliged to", "b) not permitted to", "c) don't have to", "d) needn't"], answer: "b) not permitted to", difficulty: "medium", explanation: "غير مسموح لك بالعمل." },
+        { text: "9. People driving a car ______ carry a driving licence.", options: ["a) are able to", "b) are required to", "c) allowed to", "d) might"], answer: "b) are required to", difficulty: "easy", explanation: "مطلوب منهم (required to)." },
+        { text: "10. We use ______ with the names of people, places and most countries.", options: ["a) a/an", "b) the", "c) no article (O)", "d) some"], answer: "c) no article (O)", difficulty: "easy", explanation: "تكرار للسؤال 2." },
+        { text: "11. We're doing up my bedroom and we need some ______ tape so we can paint straight lines.", options: ["a) marking", "b) masking", "c) packing", "d) sticking"], answer: "b) masking", difficulty: "medium", explanation: "masking tape = شريط لاصق للدهان." },
+        { text: "12. When you've finished making your lunch, take the ______ and wipe down the kitchen surfaces.", options: ["a) dishwasher", "b) dishcloth", "c) dishrack", "d) dishpan"], answer: "b) dishcloth", difficulty: "easy", explanation: "dishcloth = قطعة قماش الجلي." },
+        { text: "13. When cleaning the kitchen, make sure to wipe ______ the surfaces.", options: ["a) up", "b) out", "c) down", "d) away"], answer: "c) down", difficulty: "medium", explanation: "wipe down = تمسح بالكامل." },
+        { text: "14. The best way to ______ with stains and tough patches of dirt is to use warm water.", options: ["a) cope", "b) handle", "c) deal", "d) manage"], answer: "c) deal", difficulty: "medium", explanation: "deal with = تتعامل مع." },
+        { text: "15. To remove dirt, you should ______ the item of clothing in lots of warm water and soap.", options: ["a) soak", "b) spill", "c) spray", "d) scrub"], answer: "a) soak", difficulty: "easy", explanation: "soak = تنقع." },
+        { text: "16. I came ______ this jar in the bottom of the freezer.", options: ["a) over", "b) across", "c) into", "d) around"], answer: "b) across", difficulty: "medium", explanation: "come across = صادف." },
+        { text: "17. I'm not sure what's in the jar because I forgot to ______ it.", options: ["a) label", "b) mark", "c) tag", "d) write"], answer: "a) label", difficulty: "easy", explanation: "label = ألصق بطاقة." },
+        { text: "18. We need to get ______ of all the old bits of wood in the back yard.", options: ["a) rid", "b) out", "c) away", "d) off"], answer: "a) rid", difficulty: "easy", explanation: "get rid of = نتخلص من." },
+        { text: "19. The lock on the downstairs bathroom door is broken. ______ the broken lock.", options: ["a) Soak", "b) Replace", "c) Do up", "d) Wipe"], answer: "b) Replace", difficulty: "medium", explanation: "replace = استبدل." },
+        { text: "20. The old BBQ in the back garden is really dirty and needs to be wiped ______.", options: ["a) up", "b) out", "c) down", "d) away"], answer: "c) down", difficulty: "medium", explanation: "wipe down = تنظيف شامل." }
+    ];
+
+    // دالة التصفية حسب المستوى
+    function filterQuestionsByDifficulty(level, maxCount) {
+        let filtered = level === 'mixed' ? allQuestions : allQuestions.filter(q => q.difficulty === level);
+        return filtered.slice(0, maxCount);
+    }
+
+    // المتغيرات العامة
+    let currentDifficulty = 'mixed';
+    let currentCount = parseInt(document.getElementById('questionCountSelect').value);
+    let questionList = filterQuestionsByDifficulty(currentDifficulty, currentCount);
+    let currentIndex = 0;
+    let userAnswers = new Array(questionList.length).fill(null);
+    let examStarted = Date.now();
+    let instantEnabled = true;
+
+    const qContainer = document.getElementById('questionContainer');
+    const qCounterSpan = document.getElementById('currentQNum');
+    const totalQSpan = document.getElementById('totalQNum');
+    const difficultyTag = document.getElementById('difficultyTag');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const tabSettings = document.getElementById('tabSettings');
+    const examPanel = document.getElementById('examPanel');
+    const statsPanel = document.getElementById('statsPanel');
+    const instantToggle = document.getElementById('instantAnswerToggle');
+    const countSelect = document.getElementById('questionCountSelect');
+    const diffSelect = document.getElementById('difficultySelect');
+
+    function renderQuestion() {
+        if (!questionList.length) {
+            qContainer.innerHTML = '<div class="question-text">لا توجد أسئلة بهذا المستوى. غيِّر الخيارات.</div>';
+            return;
+        }
+        let q = questionList[currentIndex];
+        let selected = userAnswers[currentIndex];
+        let html = `<div class="question-text">${q.text}</div>`;
+        html += `<div class="options-grid">`;
+        q.options.forEach((opt, idx) => {
+            let cls = 'option-btn';
+            if (selected === opt) cls += ' selected';
+            html += `<div class="${cls}" data-opt="${opt}">${opt}</div>`;
+        });
+        html += `</div>`;
+
+        if (instantEnabled && selected) {
+            let isCorrect = (selected === q.answer);
+            let status = isCorrect ? '✅ إجابة صحيحة' : '❌ إجابة خاطئة';
+            html += `<div class="answer-box ${isCorrect ? 'correct-glow' : 'wrong-glow'}">`;
+            html += `<div class="answer-title">${status} · الإجابة الصحيحة: ${q.answer}</div>`;
+            html += `<div class="explanation"><i class="fas fa-info-circle" style="color: #f3b563;"></i> ${q.explanation || 'شرح من النص'}</div>`;
+            html += `</div>`;
+        } else if (selected && !instantEnabled) {
+            html += `<div class="answer-box" style="background:#1e475a;">✓ تم التحديد. فعِّل العرض الفوري لرؤية التفاصيل.</div>`;
+        }
+
+        html += `<div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}><i class="fas fa-chevron-right"></i> السابق</button>
+            <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-left"></i> التالي</button>
+        </div>`;
+        qContainer.innerHTML = html;
+
+        qCounterSpan.innerText = questionList.length ? currentIndex + 1 : 0;
+        totalQSpan.innerText = questionList.length;
+        difficultyTag.innerText = currentDifficulty === 'mixed' ? 'مختلط' : (currentDifficulty === 'easy' ? 'سهل' : currentDifficulty === 'medium' ? 'متوسط' : 'صعب');
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                let opt = e.currentTarget.dataset.opt;
+                userAnswers[currentIndex] = opt;
+                renderQuestion();
+            });
+        });
+
+        document.getElementById('prevBtn')?.addEventListener('click', () => {
+            if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+        });
+        document.getElementById('nextBtn')?.addEventListener('click', () => {
+            if (currentIndex < questionList.length - 1) { currentIndex++; renderQuestion(); }
+        });
+    }
+
+    function refreshStats() {
+        let c = userAnswers.filter((ans, i) => ans === questionList[i]?.answer).length;
+        let w = userAnswers.filter(ans => ans !== null).length - c;
+        document.getElementById('statCorrect').innerText = c;
+        document.getElementById('statWrong').innerText = w;
+        let total = c + w;
+        document.getElementById('statPercent').innerText = total ? ((c / total) * 100).toFixed(1) + '%' : '0%';
+        document.getElementById('statTime').innerText = Math.floor((Date.now() - examStarted) / 60000) + ' د';
+    }
+
+    // تحديث القائمة عند تغيير العدد أو المستوى
+    function rebuildQuestionList() {
+        currentDifficulty = diffSelect.value;
+        currentCount = parseInt(countSelect.value);
+        questionList = filterQuestionsByDifficulty(currentDifficulty, currentCount);
+        currentIndex = 0;
+        userAnswers = new Array(questionList.length).fill(null);
+        if (questionList.length === 0) {
+            qContainer.innerHTML = '<div class="question-text">لا توجد أسئلة لهذا المستوى. غيِّر الخيارات.</div>';
+            qCounterSpan.innerText = '0';
+            totalQSpan.innerText = '0';
+        } else {
+            renderQuestion();
+        }
+    }
+
+    instantToggle.addEventListener('change', (e) => {
+        instantEnabled = e.target.checked;
+        if (questionList.length) renderQuestion();
+    });
+
+    diffSelect.addEventListener('change', rebuildQuestionList);
+    countSelect.addEventListener('change', rebuildQuestionList);
+
+    tabExam.addEventListener('click', () => {
+        tabExam.classList.add('active'); tabStats.classList.remove('active'); tabSettings.classList.remove('active');
+        examPanel.style.display = 'block'; statsPanel.style.display = 'none';
+        if (questionList.length) renderQuestion();
+    });
+
+    tabStats.addEventListener('click', () => {
+        tabExam.classList.remove('active'); tabStats.classList.add('active'); tabSettings.classList.remove('active');
+        examPanel.style.display = 'none'; statsPanel.style.display = 'block';
+        refreshStats();
+    });
+
+    tabSettings.addEventListener('click', () => {
+        tabExam.classList.remove('active'); tabStats.classList.remove('active'); tabSettings.classList.add('active');
+        examPanel.style.display = 'block'; statsPanel.style.display = 'none';
+        alert('يمكنك تغيير عدد الأسئلة ومستوى الصعوبة من الشريط العلوي.');
+    });
+
+    // بدء التشغيل
+    totalQSpan.innerText = questionList.length;
+    renderQuestion();
+})();
+</script>
+</body>
+</html>
